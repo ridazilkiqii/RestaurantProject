@@ -201,3 +201,319 @@ animation: zoom 13s ease-out infinite alternate
     gap: 35px;
     margin-top: 35px;
 }
+.btn{
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    padding: 15px 25px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.7em;
+    transition: transform .25s, background .25s, color .25s;
+}
+.btn:hover{
+    transform: translateY(-3px);
+}
+.btn-light{
+    background: var(--cream);
+    color: var(--deep);
+}
+.btn-dark{
+    background: var(--forest);
+    color: #fff;
+}
+.btn-dark:hover{
+    background: #295747;
+}
+.btn-outline-light{
+    border-color: #ffffff90;
+    color: #fff;
+}
+.text-link{
+    display: inline-flex;
+    gap: 20px;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 9px;
+    color: var(--forest);
+}
+.light-link{
+    color: #fff;
+    border-color: #fff;
+}
+.hero-bottom{
+    position: absolute;
+    bottom: 32px;
+    left :5.5%;
+    right: 5.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 2;
+}
+.slide-controls{
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+.slide-arrow{
+    border: 1px solid #ffffff99;
+    color: white;
+    background: transparent;
+    border-radius: 50%;
+    height: 43px;
+    width: 43px;
+    font-size: 19px;
+}
+.slide-arrow:hover{
+    background: #ffffff33;
+}
+.slide-counter,.hero-location{
+    font-size: 11px;
+    letter-spacing: .14em;
+}
+.slide-dots{
+    display: flex;
+    gap: 10px;
+}
+.slide-dots button{
+    width: 27px;
+    height: 2px;
+    border: 0;
+    background: #ffffff77;
+    padding: 0;
+}
+.slide-dots button.active{
+    background: white;
+}
+.marquee{
+    overflow: hidden;
+    background: var(--forest);
+    color: #f4e8d4;
+    padding: 16px 0;
+    white-space: nowrap;
+    letter-spacing: .27em;
+    font-size: 11px;
+    font-weight: 700;
+}
+.marquee div{
+    width: max-content;
+    animation: marquee 30s linear infinite;
+}
+.marquee span{
+    padding: 0 45px;
+    color: #c49c67;
+}
+.section{
+    padding: 115px 8%;
+}
+.split{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap:0%;
+    align-items: center;
+}
+.intro-visual{
+    position: relative;
+}
+.intro-visual img{
+    height: 590px;
+}
+.floating-note{
+    position: absolute;
+    bottom: -30px;
+    right: -25px;
+    background: var(--forest);
+    color: white;
+    width: 155px;
+    height: 155px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(5deg);
+}
+.floating-note span{
+    font-size: 9px;
+    letter-spacing: .2em;
+}
+.floating-note strong{
+    font: 34px 'Cormorant Garamond' ,serif;
+    margin: 4px;
+}
+.intro-copy h2, .ritual-copy h2{
+    margin-bottom: 28px;
+}
+.intro-copy h2 em, .section-heading h2 em, .ritual-copy h2 em,.menu-note h2 em, .cta-section h2 em, .quote-banner h2 em{
+    color: #9d805b;
+}
+.line{
+    height: 1px;
+    background: var(--gold);
+    width: 75px;
+    margin-bottom: 28px;
+}
+.intro-copy p,.ritual-copy p{
+    line-height: 2;
+    margin-bottom: 18px;
+}
+.lead{
+    font-size: 18px !important;
+    color: var(--ink) !important;
+    line-height: 1.8 !important;
+}
+.intro-copy  .text-link , .ritual-copy .text-link{
+    margin-top: 18px;
+}
+.section-heading{
+    max-width: 700px;
+    margin-bottom: 52px;
+}
+.section-heading.center{
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+.section-heading h2{
+    margin-bottom: 17px;
+}
+.section-heading p{
+    min-width: 580px;
+    margin: 0 auto;
+}
+.featured-section{
+background: #f2ede3;
+}
+.featured-grid{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+.featured-card{
+    background: var(--cream);
+    transition: transform .25s;
+}
+.featured-card:hover{
+    transform: translateY(-7px);
+}
+.featured-card img{
+    height: 27px0;
+}
+.featured-card>div{
+    padding: 27px;
+}
+.featured-card>div>span:first-child,.dish-category{
+    font-size: 10px;
+    color: #9e805b;
+    letter-spacing: .16em;
+    font-weight: 700;
+}
+.featured-card h3{
+    margin: 12px 0;
+}
+.featured-card p{
+    font-size: 13px;
+    min-height: 47px;
+}
+.featured-arrow{
+    display: block;
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--forest);
+    font-weight: 700;
+}
+.center{
+    text-align: center;
+}
+.space-top{
+    margin-top: 45px;
+}
+.quote-banner{
+    min-height: 510px;
+    background-position: center;
+    background-size: cover;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 90px 10%;
+}
+.quote-banner>div{
+    max-width: 800px;
+}
+.quote-banner h2{
+    font-size: clamp(3rem,5vw,5.2rem);
+}
+.quote-banner h2 em{
+    color: #f0d6ad;
+}
+.quote-banner p{
+    color: #fff;
+    max-width: 500px;
+    margin: 25px 0;
+}
+.reverse{
+    grid-template-columns: 1fr 1fr;
+}
+.ritual-photo img{
+    height: 570px;
+}
+.photo-caption{
+    display: block;
+    font-size: 10px;
+    letter-spacing: .17em;
+    margin-top: 16px;
+    color: var(--muted);
+}
+.testimonials{
+    background: #f2ede3;
+}
+.testimonial-grid{
+    display: grid;
+    grid-template-columns: repeat(3.1fr);
+    gap: 25px;
+}
+.testimonial{
+    padding: 38px;
+    background: var(--cream);
+    border-top: 2px solid var(--gold);
+}
+.testimonial>span{
+    color: var(--gold);
+    letter-spacing: .3em;
+}
+.testimonial p{
+    font: italic 24px/1.6 'Cormorant Garamond', serif;
+    color: var(--ink);
+    margin: 25px 0;
+}
+.testimonial small{
+    letter-spacing: .16em;
+    font-size: 10px;
+    color: var(--muted);
+}
+.cta-section{
+    background: var(--forest);
+    color: white;
+    text-align: center;
+    padding: 105px 20px;
+}
+.cta-inner{
+    max-width: 740px;
+    margin: auto;
+}
+.cta-section h2{
+    margin-bottom: 22px;
+}
+.cta-section h2 em {
+    columns: #e3caa6;
+}
+.cta-section p{
+    color: #e6e8e0;
+    max-width: 540px;
+    margin: 0 auto 30px;
+}
