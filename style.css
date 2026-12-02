@@ -702,3 +702,245 @@ background: #f2ede3;
     letter-spacing: .08em;
     text-transform: uppercase;
 }
+
+.favorite-btn.is-favorite {
+    background: var(--forest);
+    color: #fff;
+    border-color: var(--forest);
+}
+
+.dish-details{
+    padding: 25px;
+}
+
+.dish-top{
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: center;
+}
+
+.dish-price{
+    font: 21px 'Coemorant Garamond', serif;
+    color: var(--forest);
+}
+
+.dish-details h3{
+    margin: 15px 0 10px;
+}
+
+.dish-details p{
+    font-size: 13px;
+    line-height: 1.8;
+    min-height: 72px;
+}
+
+.dish-action{
+    border: 0;
+    border-top: 1px solid var(--line);
+    background: none;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0 0;
+    color: var(--forest);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.empty-state{
+    text-align:center;
+    padding: 80px 20px;
+}
+
+.empty-state [hidden] {
+    display: none;
+}
+
+.menu-note {
+    display: grid;
+    grid-template-columns: 1fr 1 fr;
+    gap: 12%;
+    padding: 75px 9%;
+    background: var(--sand);
+}
+
+.menu-note p {
+    line-height: 1.9;
+}
+
+.values-section {
+    background: #f2ede3;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.value-card {
+    background: var(--cream);
+    padding: 35px;
+    position: relative;
+}
+
+.value-number {
+    position: absolute;
+    right: 25px;
+    top: 22px;
+    font-size: 11px;
+    color: var(--gold);
+}
+
+.value-icon {
+    font-size: 35px;
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+.value-card p {
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 230px 230px;
+    gap: 17px;
+}
+
+.gallery-grid>div {
+    position: relative;
+    overflow: hidden;
+}
+
+.gallery-grid .gallery-tall {
+    grid-row: span 2;
+}
+
+.gallery-grid img {
+    height: 100%;
+    transition: transform .4s;
+}
+
+.gallery-grid>div:hover img {
+    transform: scale(1.06);
+}
+
+.gallery-grid span {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, #0009);
+    color: white;
+    font-size: 10px;
+    letter-spacing: .16em;
+    padding: 45px 20px 15px;
+}
+
+.faq-section {
+    background: #f2ede3;
+}
+
+.faq-list {
+    max-width: 850 px;
+    margin: auto;
+}
+
+.faq-list details {
+    border-bottom: 1px solid #d5d0c6;
+    padding: 23px 5px;
+}
+
+.faq-list summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font: 22px 'Cormorant Garamond', serif;
+}
+
+.faq-list summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-list summary span {
+    color: var(--gold);
+}
+
+.faq-list details [open] summary span {
+    transform: rotate(45deg);
+}
+
+.faq-list details p{
+    max-width: 750px;
+    line-height: 1.9;
+    margin: 20px 0 0;
+}
+
+.auth-layout {
+    display: grid;  
+    grid-template-columns: 47% 53%;
+    min-height: 750px;
+}
+
+.auth-visual {
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    color: #fff;;
+    min-height: 750px;
+}
+
+.auth-visual-content {
+    position: absolute;
+    bottom: 70px;
+    left: 11%;
+    right: 10%;
+}
+
+.auth-visual h2 {
+    font-size: clamp(3rem, 4.4vw, 5rem);
+}
+
+.auth-visual p {
+    color: white;
+    max-width: 420px;
+}
+
+.auth-visual-foot{ 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 140px 8% 80px;
+}
+
+.auth-form-wrap {
+    width: min(100%, 510px);
+  
+}
+
+.auth-form-wrap h1 {
+    font-size: clamp(3rem, 4.4 vw, 5rem);
+    margin-bottom: 20px;
+}
+
+.auth-form-wrap h1 em {
+    color: #a17c50;
+}
+
+.auth-subtitle {
+    font-size: 14px;
+    line-height: 1.85;
+    margin-bottom: 30px; 
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
