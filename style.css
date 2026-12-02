@@ -944,3 +944,171 @@ background: #f2ede3;
     flex-direction: column;
     gap: 17px;
 }
+
+.field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.field input {
+    width: 100%;
+    border: 1px solid #d8d3c8;
+    background: #fff;
+    padding: 14px 15px;
+    outline: 0;
+    border-radius: 0;
+    color: var(--ink);
+    font-size: 13px;
+}
+
+.field input:focus {
+    border-color: var(--forest);
+}
+
+.field input.invalid {
+    border-color: #b74940;
+}
+
+.field-error {
+    display: block;
+    color: #b74940;
+    font-size: 11px;
+    min-height: 0;
+}
+
+.field-error:not(:empty) {
+    margin-to: 5px;
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.inline-link {
+    background: none;
+    border: 0;
+    color: #9d805b;
+    font-size : 11px;
+}
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 70px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: none;
+    color: var(--forest);
+    font-size: 11pcx;
+    font-weight: 700;
+}
+
+.checkline {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.checkline input{
+    accent-color: var(--forest);
+    margin-top: 4px;
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.auth-message {
+    font-size: 12px;
+    margin: 0;
+    min-height: 0;
+}
+
+.auth-message.error {
+    color: #b74940;
+}
+
+.auth-message.success {
+    color: #25744c;
+}
+
+.auth-switch{
+    text-align: centerl;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.auth-switch a {
+    font-weight: 700;
+    color: var(--forest);
+}
+
+.auth-disclaimer {
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 22px;
+}
+
+.two-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.strength-track {
+    height: 4px;
+    background: #e8e1d6;
+    margin-top: 10px;
+}
+
+.strength-track>div {
+    height: 100%;
+    width: 0;
+    transition: width .2s,background .2s;
+}
+
+.password-hint {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 100;
+    background: var(--forest);
+    color: white;
+    padding: 14px 22px;
+    font-size: 12px;
+    box-shadow: 0 8px 30px #0003;
+    opacity: 0;
+    transform:translateY(15px);
+    pointer-events: none;
+    transition: .25s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
