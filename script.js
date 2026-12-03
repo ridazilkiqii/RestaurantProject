@@ -6,7 +6,7 @@ const $ = (selector, root = document) =>
     root.querySelector(selector);
 
 const $$ = (selector, root = document) => 
-    [...root.querySelector(selector)];
+    [...root.querySelectorAll(selector)];
 
 const page = document.body.dataset.page;
 
@@ -27,7 +27,7 @@ const notify = (message) => {
 
 // highlight active nav link
 
-$$('[data-nav').forEach(link=> {
+$$('[data-nav]').forEach(link => {
     if (link.dataset.nav === page) {
         link.classList.add('active')
     }
@@ -47,13 +47,13 @@ navToggle?.addEventListener('click', () => {
         String(open)
     );
 
-    navToglle.textContent = open ? '✕' : '☰';
+    navToggle.textContent = open ? '✕' : '☰';
 });
 
 
 // reveal animations
 
-const revealItems = $$('reveal');
+const revealItems = $$('.reveal');
 
 if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
@@ -238,7 +238,7 @@ if (menuCards.length) {
 
         $('#favorite-count').textContent = favorites.length;
 
-        $('#empty-menu').hidden = show !== 0;
+        $('#empty-menu').hidden = shown !== 0;
 
         $('#show-favorites').classList.toggle('selected', onlyFavorites);
     };
@@ -277,7 +277,7 @@ if (menuCards.length) {
                 favorites = [...favorites, name];
             }
 
-            localStorage.setItem('luna_favorites', JSONstringify(favorites));
+            localStorage.setItem('luna_favorites', JSON.stringify(favorites));
 
             notify(
                 favorites.includes(name) ? `${name} saved to your favorites` : `${name} removed from favorites`
@@ -302,7 +302,7 @@ if (menuCards.length) {
     $('#clear-menu').addEventListener('click', () => {
         filter = 'All';
         search = '';
-        pnlyFavorites = false;
+        onlyFavorites = false;
 
         $('#dish-search').value = '';
 
