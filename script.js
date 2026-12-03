@@ -371,3 +371,297 @@ const error = (input, message) => {
 };
 
 //validate email
+
+const validEmail = email =>
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+// Display authentication message
+
+const setMessage =(form,message , success = false) =>{
+    
+    const element = $('.auth-message', form);
+
+    element.textContent = message;
+
+    element.className =
+       'auth-message ' + (success ? 'success' : 'error');
+}
+
+//* registration form * 
+
+const register = $('#register-form');
+ 
+if(register){
+
+    const password = $('#register-password');
+
+    //password strenght checker
+
+    const strength = ()=>{
+
+        const value = password.value;
+
+        const score = [
+            value.length >= 8,
+            /[a-z]/i.test(value),
+            /[0-9]/.test(value),
+            /[^a-z0-9]/i.test(value),
+        ].filter(Boolean).length;
+
+        const bar =$('#strength-bar');
+
+        bar.style.width = (score * 25) + '%';
+
+         bar.style.background =[
+            '#ddd',
+            '#c94c45',
+            '#d5a145',
+            '#7c9c65',
+            '#286e51'
+         ][score];
+
+         $('#strength-label').textContent =
+         value 
+         ?['Very weak','Weak', 'Fair','Good', 'Strong'][score]+'password'
+         :'Use 8+ charchaters , including a number and a lerrer.';
+
+    };
+
+         password.addEventListener('input', strength);
+
+         //registration submission
+
+         register.addEventListener('submit', event => {
+              event.preventDefault()
+
+              const first = $('#first-name');
+              const last = $('#last-name');
+              const email = $('#register-email');
+              const confirm = $('#confirm-password');
+
+              let ok = true;
+
+              //validate first name
+
+              ok=error(
+                first,
+                first.value.trim().length < 2
+                ? 'Enter at least 2 characters'
+                : ''
+              ) && ok;
+
+              //validate last name
+
+              ok=error(
+                last,
+                last.value.trim().length <2 
+                ? 'Enter at least 2 characters'
+                : ''
+              ) && ok ;
+
+              //validate email
+              ok = error(
+                email,
+                !validEmail(email.value.trim())
+                ? 'Enter a valid email address'
+                : ''
+              ) && ok;
+
+              //validate password
+
+               ok=error(
+               password,
+               password.value.length < 8 ||
+               !/[a-z]/i.test(password.value) ||
+               !/[0-9]/.test(password.value) 
+                         ? 'Use at least 8 charachters,a letter , and a number.'
+                         :''
+              )&& ok ;
+
+              //confrim password
+
+              ok=error(
+                confirm,
+                confirm.value  !== password.value
+                ? 'Password do not match.'
+                :''
+              )&& ok;
+
+              //accept terms
+              if (!$('#terms').checked){
+
+                setMessage(
+                    register,
+                    'Please accept the demo account notice.'
+                );
+                ok = false;
+              }
+
+              if (!ok) return;
+              
+              // check existing accounts
+
+              const accounts = safeRead('luna_demo_accounts',[]);
+              if (
+                accounts.some(account =>
+                    account.email === email.value.trim().toLowerCase()
+                )
+              ){
+
+                setMessage(
+                    register,
+                    'This demo email is already register . Please sign.'
+                );
+                return;
+              }
+
+              // save new account
+
+              accounts.push({
+                first: first.value.trim(),
+                last:last.value.trim(),
+                    email: email.value.trim().toLowerCase(),
+                    password:password.value
+          } );
+
+          localStorage.setItem(
+            'luna_demo_accounts',
+            JSON.stringify(accounts)
+          );
+          
+          //save current user
+
+          localStorage.setItem(
+            'luna_current_user',
+            JSON.stringify({
+                first:first.value.trim(),
+                email:email.value.trim().toLowerCase()
+            })
+          );
+          //success message
+
+          setMessage(
+            register,
+            `Benvenuto,${first.value.trim()}! Your demo account is ready. Rediceting to the menu...`,
+            true
+          );
+
+          register.reset();
+
+          strength();
+          // redirect to the menu
+
+          setTimeout(()=>{
+            location.href = 'menu.html';
+          },1600);
+              
+
+         });
+}
+
+         //*login form*
+
+         const login = $('#login-form');
+         if(login){
+            // load remeberead email
+
+            const saved = localStorage.getItem('luna_remember_email');
+
+            if(saved){
+                $('#login-email').value = saved;
+            }
+            //login submission
+
+            login.addEventListener('submit',event =>{
+                event.preventDefault();
+                const email = $('#login-email');
+                const password = $('#login-password');
+                let ok =true;
+
+                //validate email
+
+                ok=error(
+                    email,
+                    !validEmail(email.value.trim())
+                    ?'Please enter a valid email.'
+                    :''
+                )&&ok;
+
+                //validate password
+
+                ok= error(
+                    password,
+                    password.value.trim().length === 0
+                    ?
+                    'please enter your password'
+                    :''
+                )&& ok;
+
+
+                if (!ok) return ;
+                // find matching account
+
+                const accounts =safeRead('luna_demo_accounts',[]);
+                const user = accounts.find(accounts =>
+                    accounts.email === email.value.trim().toLowerCase()&&
+                    accounts.password === password.value
+                );
+
+                if(!user){
+                    setMessage(
+                        login,
+                        'we could not find a matching demo account.please check your details or register.'
+                    );
+                    return;
+                }
+                //remeber email
+                 if($('#remember-me').checked){
+                    localStorage.setItem(
+                        'luna_remember_email',
+                        email.value.trim()
+                    );
+
+                 } else{
+                    localStorage.removeItem('luna_remember_email');
+                 }
+
+                 //save current user
+
+                 localStorage.setItem(
+                    'luna_current_user',
+                    JSON.stringify({
+                        first: user.first,
+                        email: user.email
+                    })
+
+                 );
+
+                 //success message
+
+                 setMessage(
+                    login,
+                `Welcome back, ${user.first}! Taking you to the menu...`,
+                true
+                 );
+
+                 //redirect to menu
+
+                 setTimeout(() =>{
+                    location.href ='menu.html'
+                 },1300);
+
+
+
+
+            });
+
+            //forgot password
+
+            $('#forgot-password')?addEventListener('click', () =>
+                notify(
+                    'Demo project: password recovery requires a real backend. Please register a new demo account.'
+                )
+            );
+        
+         };
+  
