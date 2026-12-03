@@ -25,3 +25,349 @@ const notify = (message) => {
     }, 3000);
 };
 
+// highlight active nav link
+
+$$('[data-nav').forEach(link=> {
+    if (link.dataset.nav === page) {
+        link.classList.add('active')
+    }
+});
+
+// mobile nav toggle 
+
+const navToggle = $('.nav-toggle');
+
+navToggle?.addEventListener('click', () => {
+    const nav = $('.nav-links');
+
+    const open = nav.classList.toggle('open');
+
+    navToggle.setAttribute(
+        'aria-expanded',
+        String(open)
+    );
+
+    navToglle.textContent = open ? '✕' : '☰';
+});
+
+
+// reveal animations
+
+const revealItems = $$('reveal');
+
+if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+        entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.08}
+    );
+
+    revealItems.forEach(item => {
+        observer.observe(item);
+    });
+} else {
+    revealItems.forEach(item => {
+        item.classList.add('visible');
+    })
+}
+
+
+// hero slider
+
+const slides = $$('.hero-slide');
+
+if (slides.length) {
+     
+    let current = 0;
+    let timer;
+
+    //display selected slide
+
+    const show = (index) => {
+        current = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === current);
+
+            slide.setAttribute(
+                'aria-hidden', 
+                String(i !== current)
+            );
+        });
+
+        // update dots
+
+        $$('[data-dot]').forEach((button, i) => {
+            button.classList.toggle(
+                'active',
+                i === current
+            );
+        });
+
+        //update slide counter
+
+        $('.slide-counter').textContent = 
+        `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+
+    };
+
+    //automatic slider
+
+    const reset = () => {
+        clearInterval(timer);
+
+        timer = setInterval(() => {
+            show(current + 1);
+        }, 6500);
+    };
+
+    //previous /next buttons
+
+    $$('[data-slide]').forEach(button => {
+        button.addEventListener('click', () => {
+            show(
+                current + (
+                    button.dataset.slide === 'next' ? 1 : -1
+                )
+            );
+
+            reset();
+        });
+    });
+
+    //slider dots
+
+    $$('[data-dot]').forEach(button => {
+        button.addEventListener('click', () => {
+            show(Number(button.dataset.dot));
+
+            reset();
+        });
+    });
+
+    reset();
+
+    //pause slider when tab is hidden
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            clearInterval(timer);
+        } else {
+            reset();
+        }
+    });
+}
+
+
+/* favorites and menu filtering*/
+
+//read data from localStorage dsafely
+
+const safeRead = (key, fallback) => {
+    try{
+        return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    } catch {
+        return fallback;
+    }
+};
+
+//load saved favorites
+
+let favorites = safeRead('luna_favorites', []);
+
+if (!Array.isArray(favorites)) {
+    favorites = [];
+}
+
+const menuCards = $$('.dish-cards');
+
+if (menuCards.length) {
+
+    let filter = 'All';
+    let search = '';
+    let onlyFavorites = false;
+
+    //update menu cards
+
+    const update = () => {
+
+        let shown = 0;
+
+        menuCards.forEach(card => {
+            const favoriteButton = card.querySelector('[data-favorite]');
+
+            const name = favoriteButton.dataset.favorite;
+
+            const matches = 
+                (filter ==='All'|| card.dataset.category === filter) &&
+                card.dataset.name.includes(search) &&
+                (!onlyFavorites || favorites.includes(name));
+
+            card.hidden = !matches;
+
+            if (matches) {
+                shown++;
+            }
+
+            const liked = favorites.includes(name);
+
+            const heart = $('.favorite-btn', card);
+
+            heart.classList.toggle('is-favorite', liked);
+
+            heart.textContent = liked ? 'Saved' : 'Save';
+
+            heart.setAttribute('aria-pressed', String(liked));
+
+            $('.dish-action', card).firstChild.textContent = liked ? 'Remove from favorites' : 'Savw to favorites';
+
+
+
+        });
+
+        //update menu information
+
+        $('#menu-count').textContent = `Showing ${shown} of ${menuCards.length} dishes`;
+
+        $('#favorite-count').textContent = favorites.length;
+
+        $('#empty-menu').hidden = show !== 0;
+
+        $('#show-favorites').classList.toggle('selected', onlyFavorites);
+    };
+
+    //category filters 
+
+    $$('[data-filter]').forEach(button => {
+        button.addEventListener('click', () => {
+            filter = button.dataset.filter;
+
+            $$('[data-filter]').forEach(item => {
+                item.classList.toggle('selected', item === button);
+            });
+
+            update();
+        });
+    });
+
+    //search dishes
+
+    $('#dish-search').addEventListener('input', event => {
+        search = event.target.value.trim().toLowerCase();
+
+        update();
+    });
+
+    //add or remove favs
+
+    $$('[data-favorites]').forEach(button => {
+        button.addEventListener('click', () => {
+            const name = button.dataset.favorite;
+
+            if(favorites.includes(name)) {
+                favorites = favorites.filter(item => item !== name);
+            } else {
+                favorites = [...favorites, name];
+            }
+
+            localStorage.setItem('luna_favorites', JSONstringify(favorites));
+
+            notify(
+                favorites.includes(name) ? `${name} saved to your favorites` : `${name} removed from favorites`
+            );
+
+            update();
+        });
+    });
+
+    //show only favs
+    
+    $('#show-favorites').addEventListener('click', () => {
+
+        onlyFavorites = !onlyFavorites;
+
+        update();
+
+    });
+
+    //clear all filters
+
+    $('#clear-menu').addEventListener('click', () => {
+        filter = 'All';
+        search = '';
+        pnlyFavorites = false;
+
+        $('#dish-search').value = '';
+
+        $$('[data-filter]').forEach(button => {
+            button.classList.toggle('selected', button.dataset.filter === 'All');
+        });
+
+        update();
+    });
+
+    update();
+
+}
+
+
+/* newsletter form */
+
+$$('.newsletter').forEach(form => {
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+
+        const field = $('input', form);
+
+        if(field.checkValidity()) {
+
+            form.nextElementSibling.textContent = 'Thank you! This is a demo subscription.';
+
+            field.value = '';
+        } else {
+            field.reportValidity();
+        }
+    });
+});
+
+/* password visibility */
+
+$$('.password-toggle').forEach(button => {
+    button.addEventListener('click', () => {
+
+        const input = $('input', button.parentElement);
+
+        const visible = input.type === 'password';
+
+        input.type = visible ? 'text' : 'password';
+
+        button.textContent = visible ? 'Hide' : 'Show';
+
+        button.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+    });
+});
+
+/* authentication helpers */
+
+//display validation error
+
+const error = (input, message) => {
+    input.classList.toggle('invalid', !!message);
+
+    const element = input.closest('.field')?.querySelector('.field-error');
+
+    if (element) {
+        element.textContent = message;
+    }
+
+    return !message;
+};
+
+//validate email
